@@ -1,0 +1,39 @@
+name: Capture problem
+description: Report a missing element, unexpected layout, or failed export.
+title: "[Capture] "
+body:
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Capture mode
+      options:
+        - HighLevel workflow
+        - Website page
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Branchstill and Chrome versions
+      placeholder: "Branchstill 1.8.1, Chrome 145"
+    validations:
+      required: true
+  - type: input
+    id: export
+    attributes:
+      label: Export format and resolution
+      placeholder: "PNG, 2×"
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Use a public test page or demo workflow. Remove client data and private URLs from attachments.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+      description: Identify one card, image, or page section that shows the difference.
+    validations:
+      required: true

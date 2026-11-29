@@ -1,29 +1,37 @@
-# Branchstill
+<h1 align="center"><img src="docs/images/branchstill-cover.png" width="100%" alt="Branchstill — HighLevel workflow and website capture for Chrome"></h1>
 
-A personal Chrome extension for capturing a HighLevel workflow or a full website page. Choose the source tab and capture mode in the toolbar, then save as SVG, PNG, JPEG or PDF.
+<p align="center"><a href="#install">Install</a> &nbsp;·&nbsp; <a href="#capture-guide">Capture guide</a> &nbsp;·&nbsp; <a href="docs/examples/welcome-sequence.svg">Example SVG</a> &nbsp;·&nbsp; <a href="CONTRIBUTING.md">Contribute</a> &nbsp;·&nbsp; <a href="SECURITY.md">Security review</a></p>
+
+Branchstill turns a HighLevel workflow into a diagram you can zoom into, and a website into a full-page image you can save. Start a capture from the Chrome toolbar, switch tabs while it finishes, and reopen Branchstill to preview the result.
 
 ## Install
 
-1. Download or clone this repository and open `chrome://extensions` in Chrome 125 or later.
-2. Enable **Developer mode**, choose **Load unpacked**, and select the **Workflow Capture** folder.
-3. Open a website or a demo workflow and click Branchstill. You can switch tabs during capture and reopen the toolbar to save the result.
+**Chrome 125 or later.** The repository includes the built extension, so you can load it directly.
 
-Workflow SVG and PDF exports preserve vector text and lines. Website exports contain a page image at the displayed resolution. Lazy sections must be loaded before capture. Embedded widgets may appear blank.
+1. Choose **Code → Download ZIP** on this repository and extract it, or clone the repository.
+2. Open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked**.
+3. Select the **Workflow Capture** folder inside the extracted repository. It contains `manifest.json`.
+4. Pin **Branchstill** from Chrome’s Extensions menu to keep the capture button in the toolbar.
 
-## Permissions and data
+To update an existing installation, replace the files in the folder Chrome loaded, then click **Reload** on the Branchstill card.
 
-Capture starts from a toolbar action on a selected tab. The offscreen document holds the latest capture in memory until you replace it, reload the extension, or close Chrome. The image retry button can request access to individual image hosts. Cross-origin image retries omit credentials and reject redirects. Use a demo account for reusable HighLevel tutorials.
+## Capture guide
 
-## Build and check
+| What you want to save | What to do | Which format to choose |
+| --- | --- | --- |
+| A HighLevel workflow | Open a demo workflow in Builder, expand the branches you need, and click **Capture workflow only**. Check the card and connector counts in the preview. | **SVG** for zooming in on cards and connectors. **PDF** for a document with vector lines and selectable labels. |
+| A website from header to footer | Load any sections that appear as you scroll. Choose **Website page**, pick a resolution, and click **Capture full page**. | **PNG** for sharp text or **JPEG** for a smaller file. Website PDF and SVG exports embed the page image at the displayed resolution. |
 
-The unpacked extension includes its local renderer bundles. To rebuild or run the synthetic Chrome test, use Node.js 22 or later in the `render-tools` directory.
+Keep the source page open until capture finishes. If the builder has only drawn part of a workflow, **Fit workflow and capture** fits the canvas so Branchstill can check the remaining branches. Very long website captures may use a lower resolution to include the footer.
 
-```sh
-npm ci
-npm run build
-npm audit
-npx playwright-core install chromium
-npm test
-```
+The cover shows a form submission branching into a welcome email and a follow-up task. Zoom in on the actual three-card export. [View the example SVG](docs/examples/welcome-sequence.svg)
 
-For an existing Chromium installation, set `BRANCHSTILL_CHROME` to the executable path. The test uses a temporary browser profile and a local fixture. Third-party notices are in the extension's `vendor` and `brand` folders.
+## Privacy and permissions
+
+Branchstill renders locally. The latest capture stays in extension memory until you replace it, reload the extension, or close Chrome. Website capture may request assets from the sites that host them. If an image is missing, **Allow blocked image sites and retry** asks for access to the affected hosts. Embedded players and widgets may still appear blank. [Read the security review](SECURITY.md)
+
+## Development
+
+The unpacked extension lives in [Workflow Capture](Workflow%20Capture/). Renderer build scripts, the dependency lockfile, and the Chrome smoke test live in [render-tools](render-tools/).
+
+For build commands, test instructions, and guidance on reporting a capture problem, see [Contributing](CONTRIBUTING.md). Bundled libraries and the brand font have their own notices. [Library notices](Workflow%20Capture/vendor/THIRD-PARTY-NOTICES.txt) · [Font license](Workflow%20Capture/brand/FONT-LICENSE.txt)
