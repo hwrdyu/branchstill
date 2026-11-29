@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Branchstill \u2014 HighLevel Workflow Capture",
+  "version": "1.8.1",
+  "minimum_chrome_version": "125",
+  "description": "Capture HighLevel workflows or full website pages as SVG, PDF, PNG, or JPEG.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "capture.html",
+    "default_title": "Branchstill \u00b7 Capture workflow or website",
+    "default_icon": {
+      "16": "icon16.png",
+      "24": "icon24.png",
+      "32": "icon32.png",
+      "48": "icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png",
+    "32": "icon32.png"
+  },
+  "short_name": "Branchstill",
+  "incognito": "split",
+  "optional_host_permissions": [
+    "https://client-app-automation-workflows.leadconnectorhq.com/*",
+    "https://*/*",
+    "http://*/*"
+  ]
+}

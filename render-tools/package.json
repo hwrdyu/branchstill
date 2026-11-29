@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "dom-to-svg": "^0.12.2",
+    "dompurify": "3.5.0",
+    "esbuild": "^0.28.2",
+    "jspdf": "^4.2.1",
+    "modern-screenshot": "4.7.0",
+    "svg2pdf.js": "^2.9.0"
+  },
+  "name": "branchstill-build",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test-website.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.61.1",
+    "pngjs": "7.0.0"
+  }
+}

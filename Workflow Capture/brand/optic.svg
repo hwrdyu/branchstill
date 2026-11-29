@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 156" fill="none">
+<defs>
+  <linearGradient id="face" x1="21" y1="14" x2="178" y2="102" gradientUnits="userSpaceOnUse"><stop stop-color="#c2fff0" stop-opacity=".46"/><stop offset=".24" stop-color="#56d7cd" stop-opacity=".22"/><stop offset=".56" stop-color="#64a8cc" stop-opacity=".57"/><stop offset=".72" stop-color="#d8d2ff" stop-opacity=".63"/><stop offset="1" stop-color="#8b8aca" stop-opacity=".21"/></linearGradient>
+  <linearGradient id="cut" x1="12" y1="55" x2="187" y2="101" gradientUnits="userSpaceOnUse"><stop stop-color="#72d3d4"/><stop offset=".15" stop-color="#285c72"/><stop offset=".45" stop-color="#88d7da"/><stop offset=".62" stop-color="#2d577c"/><stop offset=".82" stop-color="#afa3f6"/><stop offset="1" stop-color="#477199"/></linearGradient>
+  <linearGradient id="shine" x1="37" y1="42" x2="166" y2="83" gradientUnits="userSpaceOnUse"><stop stop-color="#cbfff4"/><stop offset=".3" stop-color="#4b95a9"/><stop offset=".58" stop-color="#cde4ff"/><stop offset="1" stop-color="#a5a5e0"/></linearGradient>
+  <path id="plate" d="M25 54 99 15Q106 11 114 15L184 48Q194 53 185 59L112 99Q105 103 97 99L26 65Q15 60 25 54Z"/>
+  <g id="glass"><path d="M20 59V67Q20 71 26 74L97 108Q105 112 112 108L185 68Q190 65 190 61V54L108 96 27 58Z" fill="url(#cut)" stroke="#83bad8" stroke-opacity=".66"/><use href="#plate" fill="url(#face)" stroke="url(#shine)" stroke-width="1.6"/><path d="M35 60 101 25Q106 22 112 25L171 53" stroke="#d5fff6" stroke-opacity=".34"/><path d="m27 66 72 34q7 3 14-1l66-35" stroke="#bdf1fb" stroke-opacity=".75"/></g>
+</defs>
+<g transform="translate(0 37)" opacity=".5"><use href="#glass"/></g>
+<g transform="translate(0 18)" opacity=".76"><use href="#glass"/></g>
+<use href="#glass"/>
+<g transform="matrix(.91 .432 -.96 .51 109 14)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M25 20v34q0 13 14 13h9q16 0 16-15 0-13-14-13h-7q-17 0-17 15m16-15q9 0 17-11l5-6" stroke="#154b6a" stroke-width="7"/>
+<path d="M25 18v34q0 13 14 13h9q16 0 16-15 0-13-14-13h-7q-17 0-17 15m16-15q9 0 17-11l5-6" stroke="#d0f9ff" stroke-opacity=".9" stroke-width="6.5"/>
+</g>
+</svg>
