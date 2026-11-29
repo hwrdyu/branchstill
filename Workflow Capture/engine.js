@@ -1,5 +1,7 @@
-import {makeDrawing,makePdf,makeRaster} from './scene.js';
-import {pagePng,pageSvg} from './website.js';
+import {makeDrawing} from './scene.js';
+import {pagePng} from './website.js';
+import {file} from './export.js';
+import {saveHistory} from './history.js';
 let job;
 function state(){ return job?{...job.view}:{state:'idle'}; }
 function dispose(j){
@@ -55,6 +57,20 @@ async function run(j,fit){
       j.view.dimensions=graph.count+(graph.count===1?' card':' cards')+' · '+graph.edges+(graph.edges===1?' connector':' connectors');
     }
     signal.throwIfAborted();
+    if (!j.source.incognito) {
+      const {website,host,name,w,h,dimensions,warning} = j.view;
+      const {width,height} = j.drawing;
+      try {
+        await saveHistory({
+          id:j.historyId, created:Date.now(), title:j.source.title, website,host,name,
+          w,h,width,height,dimensions,warning,base,scale:j.scale
+        },blob,signal);
+      } catch (error) {
+        signal.throwIfAborted();
+        j.view.historyWarning='History could not store this capture. You can still save it now.';
+      }
+    }
+    signal.throwIfAborted();
     j.files[base]=Promise.resolve(blob);
     j.urls[base]=URL.createObjectURL(blob);
     Object.assign(j.view,{state:'ready',base,preview:j.urls[base]});
@@ -71,22 +87,9 @@ function start(source,website,scale,fit,previous=null){
   if(job?.view.state==='busy')return state();
   if(!previous)clear();
   const name='Branchstill-'+(website?'page-'+source.host.replace(/[^a-z0-9.-]/gi,'-'):'workflow')+'-'+new Date().toISOString().slice(0,19).replace(/[T:]/g,'-');
-  job={id:crypto.randomUUID(),source,scale,previous,controller:new AbortController(),files:{},urls:{},view:{state:'busy',website,host:source.host,name,phase:website?'Reading the page and its images…':'Reading workflow cards and connectors…'}};
+  job={id:crypto.randomUUID(),historyId:previous?.historyId || crypto.randomUUID(),source,scale,previous,controller:new AbortController(),files:{},urls:{},view:{state:'busy',website,host:source.host,name,phase:website?'Reading the page and its images…':'Reading workflow cards and connectors…'}};
   run(job,fit);
   return state();
-}
-async function makeFile(j,fmt){
-  if(fmt==='pdf' && j.view.website){const {pagePdf}=await import('./vendor/pdf-export.js');return pagePdf(await j.files.png,j.drawing.width,j.drawing.height);}
-  if(fmt==='svg' && j.view.website)return pageSvg(await j.files.png,j.view.w,j.view.h);
-  if(fmt==='pdf')return makePdf(j.drawing);
-  if(fmt==='png')return (await makeRaster(j.drawing,j.scale,j.controller.signal)).blob;
-  if(fmt!=='jpeg')throw Error('Unknown export format.');
-  const png=await file(j,'png');
-  const image=await createImageBitmap(png);
-  try{const canvas=new OffscreenCanvas(image.width,image.height);canvas.getContext('2d',{alpha:false}).drawImage(image,0,0);return canvas.convertToBlob({type:'image/jpeg',quality:.98});}finally{image.close();}
-}
-function file(j,fmt){
-  return j.files[fmt] ||= makeFile(j,fmt).catch(e=>{delete j.files[fmt];throw e;});
 }
 async function handle(m){
   if(m.op==='status')return state();

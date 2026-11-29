@@ -7,7 +7,8 @@ const server=http.createServer((req,res)=>{if(req.url==='/stripe.svg'){res.setHe
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let ctx;
 try{
-ctx=await chromium.launchPersistentContext(profile,{headless:true,viewport:null,executablePath:process.env.BRANCHSTILL_CHROME || chromium.executablePath(),args:['--remote-debugging-port=0','--enable-unsafe-extension-debugging','--window-size=1300,900','--disable-extensions-except='+production,'--load-extension='+production]});
+const launch=()=>chromium.launchPersistentContext(profile,{headless:true,viewport:null,executablePath:process.env.BRANCHSTILL_CHROME || chromium.executablePath(),args:['--remote-debugging-port=0','--enable-unsafe-extension-debugging','--window-size=1300,900','--disable-extensions-except='+production,'--load-extension='+production]});
+ctx=await launch();
 const p=ctx.pages()[0];await p.goto('http://127.0.0.1:'+server.address().port);
 await p.evaluate(()=>scrollTo(0,730));await p.waitForTimeout(150);
 const start=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.scrollHeight,scrollY,innerWidth,innerHeight]);
@@ -72,6 +73,56 @@ assert.equal(actions[0].top,actions[1].top);
 assert.ok(actions[0].left<actions[1].left);
 assert.ok(await ev("document.querySelectorAll('#result #again').length===1 && !document.querySelector('#inspect')"));
 await click('again');await until('!'+q('setup')+'.hidden && !'+q('auto')+'.disabled');await ev('document.querySelector("[name=mode][value=workflow]").click()');await click('auto');await until(q('status')+'.textContent.includes("No workflow cards")');
+// Include a real workflow drawing alongside the two website captures.
+await p.evaluate(()=>{
+  document.title='Synthetic welcome workflow';
+  document.body.innerHTML='<div class="vue-flow" style="position:relative;width:640px;height:420px"><div class="vue-flow__transformationpane"><div class="vue-flow__node" style="width:180px;height:60px">Send welcome</div></div></div>';
+});
+await click('auto');
+await until('!'+q('result')+'.hidden && '+q('save')+'.textContent==="Save SVG"');
 ws.close();
+await ctx.close();
+ctx=await launch();
+const library=ctx.pages()[0];
+await library.goto('chrome-extension://'+extId+'/capture.html');
+await library.locator('#history-toggle:enabled').click();
+await library.waitForFunction(()=>document.querySelectorAll('.history-open').length===3);
+const rows=library.locator('.history-open');
+assert.match(await rows.first().innerText(),/Workflow/);
+await rows.first().click();
+await library.waitForFunction(()=>document.querySelector('#save').textContent==='Save SVG');
+assert.match(await library.locator('#save').evaluate(a=>fetch(a.href).then(r=>r.text())),/Send welcome/);
+for(const fmt of ['pdf','png','jpeg']){
+  await library.locator('#format').selectOption(fmt);
+  await library.waitForFunction(f=>document.querySelector('#save').textContent==='Save '+f.toUpperCase(),fmt);
+  const size=await library.locator('#save').evaluate(a=>fetch(a.href).then(r=>r.blob()).then(b=>b.size));
+  assert.ok(size>0);
+}
+await library.locator('#again').click();
+await library.waitForFunction(()=>document.querySelector('#result').hidden);
+await library.locator('#history-toggle').click();
+await rows.last().click();
+await library.waitForFunction(()=>document.querySelector('#save').textContent==='Save PNG');
+const restored=await library.locator('#thumb').evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight];});
+assert.deepEqual(restored,[start[0]*2,start[1]*2]);
+await library.locator('#history-toggle').click();
+await library.locator('#history-list button[aria-label]').first().click();
+await library.waitForFunction(()=>document.querySelectorAll('.history-open').length===2);
+await library.locator('#clear-history').click();
+await library.locator('#keep-history').click();
+assert.equal(await rows.count(),2);
+await library.locator('#clear-history').click();
+await library.locator('#confirm-clear').click();
+await library.waitForFunction(()=>document.querySelector('#history-summary').textContent.includes('next completed capture'));
+assert.equal(await rows.count(),0);
+const capCheck=await library.evaluate(async()=>{
+  const {listHistory,saveHistory,readHistory,clearHistory}=await import('./history.js');
+  for(let i=0;i<21;i++)await saveHistory({id:String(i),created:i},new Blob(['demo']));
+  const entries=await listHistory(), removed=await readHistory('0');
+  await clearHistory();
+  return [entries.length,entries[0].id,!!removed.entry,!!removed.blob];
+});
+assert.deepEqual(capCheck,[20,'20',false,false]);
+console.log('Restored website and workflow history after Chrome restart, regenerated files, and verified delete and clear.');
 }finally{await ctx?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

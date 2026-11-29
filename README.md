@@ -28,7 +28,7 @@ The cover shows a form submission branching into a welcome email and a follow-up
 
 ## Privacy and permissions
 
-Branchstill renders locally. The latest capture stays in extension memory until you replace it, reload the extension, or close Chrome. Website capture may request assets from the sites that host them. If an image is missing, **Allow blocked image sites and retry** asks for access to the affected hosts. Embedded players and widgets may still appear blank. [Read the security review](SECURITY.md)
+Branchstill renders locally. Open **History** to revisit or export previous captures after restarting Chrome. Branchstill keeps up to 20 completed captures or 256 MiB in this Chrome profile and removes the oldest first. You can delete one entry or clear the list. Incognito captures stay out of history. Website capture may request assets from the sites that host them. If an image is missing, **Allow blocked image sites and retry** asks for access to the affected hosts. Embedded players and widgets may still appear blank. [Read the security review](SECURITY.md)
 
 ## Development
 

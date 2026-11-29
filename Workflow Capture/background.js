@@ -21,7 +21,7 @@ async function selected() {
   const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
   if (!/^https?:\/\//.test(tab?.url || '')) throw Error('Open Branchstill on a website or demo workflow.');
   const [page]=await chrome.scripting.executeScript({target:{tabId:tab.id},func:identify,args:[builderOrigin]});
-  return {...page.result,tabId:tab.id,documentId:page.documentId,host:new URL(page.result.href).host};
+  return {...page.result,title:(tab.title || "").slice(0,200),incognito:tab.incognito,tabId:tab.id,documentId:page.documentId,host:new URL(page.result.href).host};
 }
 async function sourceCall({source,op,offset,id,scale}) {
   const target={tabId:source.tabId,documentIds:[source.documentId]};

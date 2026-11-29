@@ -44,3 +44,15 @@ progress{width:100%;height:8px;accent-color:var(--sea);display:block;margin:18px
 @media(forced-colors:active){.primary,.secondary,.recapture,.segments label:has(input:checked),.sourcebar{border:1px solid ButtonText}.segments label:has(input:checked){outline:2px solid Highlight}}
 
 .mode{margin-bottom:15px}.mode .segments{grid-template-columns:1fr 1fr}.mode .segments label span{font-size:14px;letter-spacing:0}
+
+#history-toggle{margin-left:auto;padding:5px 12px;min-height:32px;flex:none}
+#history-list{list-style:none;padding:0;margin:0;max-height:310px;overflow:auto}
+#history-list li{display:flex;align-items:center;border-top:1px solid var(--rim);gap:6px}
+.history-open,.history-text{background:transparent;border:0;color:var(--sea)}
+.history-open{display:grid;flex:1;min-width:0;text-align:left;justify-content:start;gap:3px;padding:10px 3px}
+.history-open strong,.history-open small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-open small{font-weight:400;color:var(--muted)}
+.history-open:hover strong,.history-text:hover{text-decoration:underline}
+.history-text{color:#ffb9c4;padding:4px 7px}
+#history-confirm{padding-bottom:10px}
+#history-confirm button{padding:4px 10px}

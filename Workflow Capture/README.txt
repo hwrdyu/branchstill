@@ -1,4 +1,4 @@
-Branchstill 1.8.2 — Workflow and website capture
+Branchstill 1.9.0 — Workflow and website capture
 
 Open a demo workflow in Builder and expand the branches you want. Click the
 Branchstill toolbar icon and choose Capture workflow only. Chrome may ask once
@@ -6,8 +6,11 @@ for access to the LeadConnector workflow builder inside your selected tab.
 The extension reads the graph when you click capture. The capture runs locally in the background. Keep the source page open until
 capture finishes. You can click away or switch tabs. Reopen Branchstill from
 any tab in the same Chrome profile to preview and save the latest capture.
-Click Capture again to discard it. Closing Chrome or reloading the extension
-clears the capture.
+Click Capture again to start another capture. Open History to revisit and export
+previous captures in all four formats, even after restarting Chrome. History
+stores up to 20 completed captures or 256 MiB locally, removing the oldest
+first. Delete individual entries or use Clear all. Incognito captures are
+excluded. Captures made before version 1.9 are not imported.
 
 Branchstill checks the cards and connectors against the builder's full graph
 when it is available. It can temporarily draw offscreen cards at their real
