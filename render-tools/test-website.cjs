@@ -57,6 +57,20 @@ assert.deepEqual(color(4),[17,34,51]);assert.deepEqual(color(1000),[171,205,239]
 assert.deepEqual(await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.scrollHeight,scrollY,innerWidth,innerHeight]),start);
 assert.deepEqual(await p.evaluate(()=>movements),[]);assert.equal(await p.locator('iframe').count(),1);assert.deepEqual(await counts(),before);
 console.log('Full document, including first and last rows, verified at 2x; original scroll and viewport preserved.',dest);
+await click('again');
+await until('!'+q('setup')+'.hidden && !'+q('auto')+'.disabled');
+await p.locator('main').evaluate(el=>el.style.height='8400px');
+await ev('document.querySelectorAll("input[name=density]")[0].click()');
+await click('auto');
+await until('!'+q('result')+'.hidden && '+q('save')+'.textContent==="Save PNG" && '+q('thumb')+'.naturalHeight>8400');
+const actions=await ev(`Array.from(document.querySelectorAll('#result .actions > *'),el=>{
+  const rect=el.getBoundingClientRect();
+  return {id:el.id,top:rect.top,left:rect.left};
+})`);
+assert.deepEqual(actions.map(el=>el.id),['save','again']);
+assert.equal(actions[0].top,actions[1].top);
+assert.ok(actions[0].left<actions[1].left);
+assert.ok(await ev("document.querySelectorAll('#result #again').length===1 && !document.querySelector('#inspect')"));
 await click('again');await until('!'+q('setup')+'.hidden && !'+q('auto')+'.disabled');await ev('document.querySelector("[name=mode][value=workflow]").click()');await click('auto');await until(q('status')+'.textContent.includes("No workflow cards")');
 ws.close();
 }finally{await ctx?.close();server.close();}

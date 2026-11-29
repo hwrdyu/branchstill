@@ -31,14 +31,16 @@ h1{font:650 24px/1.12 Bricolage,"Segoe UI",sans-serif;letter-spacing:-.04em;marg
 .result-title{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:10px}
 #dimensions{font-size:11px;color:var(--muted);text-align:right}
 .preview{background:#fff;border-radius:9px;overflow:hidden;display:grid;place-items:center;min-height:100px;padding:5px}.preview img{display:block;max-width:100%;max-height:150px}
-.preview:has(#full:not([hidden])){height:160px;display:block;overflow:auto;padding:0}.preview #full{max-width:none;max-height:none}
+
 .format-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}select{padding:7px 8px}
 #format-note{min-height:16px;margin:6px 0 12px}.actions{display:grid;grid-template-columns:1.1fr 1fr;gap:8px}
-.link{display:block;min-height:27px;margin:7px auto -5px;padding:3px 10px;background:transparent;border:0;color:#c5e9e2;font-size:12px}.link:hover{text-decoration:underline}
+.recapture{color:#fff3f4;border:1px solid #cc7383;background:linear-gradient(150deg,#893b4a,#6b293c)}
+.recapture:hover{background:linear-gradient(150deg,#9b4556,#813549)}
+#retry-assets{margin-top:8px}
 progress{width:100%;height:8px;accent-color:var(--sea);display:block;margin:18px 0}#busy .secondary{width:100%}#status{margin:0 16px 15px;padding:9px 11px;background:#4d3b332e;border-left:2px solid #eac19b;border-radius:3px;color:#ffe6c9;font-size:12px;overflow-wrap:anywhere}#status:empty{display:none}
 :focus-visible,.segments label:has(input:focus-visible){outline:2px solid #b2fbe0;outline-offset:3px}
 [hidden]{display:none!important}
 @media(prefers-reduced-transparency:reduce){.glass{background:#152f3c;backdrop-filter:none}.segments{background:#102530}}
-@media(forced-colors:active){.primary,.secondary,.segments label:has(input:checked),.sourcebar{border:1px solid ButtonText}.segments label:has(input:checked){outline:2px solid Highlight}}
+@media(forced-colors:active){.primary,.secondary,.recapture,.segments label:has(input:checked),.sourcebar{border:1px solid ButtonText}.segments label:has(input:checked){outline:2px solid Highlight}}
 
 .mode{margin-bottom:15px}.mode .segments{grid-template-columns:1fr 1fr}.mode .segments label span{font-size:14px;letter-spacing:0}

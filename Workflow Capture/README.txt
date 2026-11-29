@@ -1,4 +1,4 @@
-Branchstill 1.8.1 — Workflow and website capture
+Branchstill 1.8.2 — Workflow and website capture
 
 Open a demo workflow in Builder and expand the branches you want. Click the
 Branchstill toolbar icon and choose Capture workflow only. Chrome may ask once

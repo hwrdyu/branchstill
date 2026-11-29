@@ -37,7 +37,7 @@ document.querySelectorAll('[name=mode]').forEach(el=>el.onchange=()=>setMode($('
 async function setup(preserveMode=false){
   clearTimeout(timer);current=null;selection++;
   show('setup');$('#auto').disabled=true;
-  for(const img of [$('#thumb'),$('#full')])img.removeAttribute('src');
+  $('#thumb').removeAttribute('src');
   $('#save').removeAttribute('href');
   try{
     info=await request('info');
@@ -49,15 +49,13 @@ async function setup(preserveMode=false){
 async function selectFormat(){
   const turn=++selection, fmt=$('#format').value, save=$('#save');
   save.removeAttribute('href');save.setAttribute('aria-disabled','true');save.textContent='Preparing '+fmt.toUpperCase()+'…';
-  $('#inspect').disabled=true;$('#inspect').textContent='Inspect full size';$('#inspect').setAttribute('aria-pressed','false');
-  $('#full').hidden=true;$('#thumb').hidden=false;
   const pixels=current.w.toLocaleString()+' × '+current.h.toLocaleString()+' pixels';
   $('#format-note').textContent=current.website?[pixels,current.warning].filter(Boolean).join(' · '):['pdf','svg'].includes(fmt)?'Vector text and lines stay sharp at any zoom.':pixels;
   try{
     const url=await request('format',{format:fmt});
     if(turn!==selection)return;
     save.href=url;save.download=current.name+'.'+(fmt==='jpeg'?'jpg':fmt);save.textContent='Save '+fmt.toUpperCase();
-    save.removeAttribute('aria-disabled');$('#inspect').disabled=false;
+    save.removeAttribute('aria-disabled');
   }catch(e){if(turn===selection){save.textContent='Export unavailable';errorMessage(e);}}
 }
 async function display(s){
@@ -101,10 +99,4 @@ $('#retry-assets').onclick=async()=>{
   }catch(e){errorMessage(e);}
 };
 $('#format').onchange=selectFormat;
-$('#inspect').onclick=()=>{
-  const full=$('#full'),expand=full.hidden;
-  if(expand)full.src=$('#format').value==='pdf'?current.preview:$('#save').href;
-  full.hidden=!expand;$('#thumb').hidden=expand;
-  $('#inspect').textContent=expand?'Fit preview':'Inspect full size';$('#inspect').setAttribute('aria-pressed',String(expand));
-};
 try{await display(await request('status'));}catch(e){errorMessage(e);}
